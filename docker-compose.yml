@@ -1,0 +1,6 @@
+services:
+  auto-heal-selectors:
+    build: .
+    container_name: auto-heal-selectors-dev
+    volumes:
+      - .:/app
