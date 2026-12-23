@@ -1,4 +1,4 @@
-import { SelectorTokens } from './types';
+import { SelectorTokens } from './types.js';
 
 export function tokenizeSelector(selector: string): SelectorTokens {
   const raw = selector.trim();

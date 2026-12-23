@@ -1,4 +1,4 @@
-import { HealCandidate } from '../types';
+import { HealCandidate } from '../types.js';
 
 export class ConfidenceEvaluator {
   public static evaluateCandidate(

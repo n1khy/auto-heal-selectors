@@ -1,3 +1,3 @@
 #!/usr/bin/env node
-import { runCLI } from '../src/cli/index.js';
+import { runCLI } from '../dist/cli/index.js';
 runCLI(process.argv);

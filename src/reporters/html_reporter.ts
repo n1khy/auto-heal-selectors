@@ -1,4 +1,4 @@
-import { HealEvent } from '../types';
+import { HealEvent } from '../types.js';
 
 export function generateHTMLReport(events: HealEvent[]): string {
   const rows = events.map(e => `

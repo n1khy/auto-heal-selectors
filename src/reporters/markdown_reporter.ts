@@ -1,4 +1,4 @@
-import { HealEvent } from '../types';
+import { HealEvent } from '../types.js';
 
 export function generateMarkdownReport(events: HealEvent[]): string {
   if (events.length === 0) {

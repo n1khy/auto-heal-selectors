@@ -1,4 +1,4 @@
-import { normalizedSimilarity } from '../levenshtein';
+import { normalizedSimilarity } from '../levenshtein.js';
 
 export function calculateAttributeSimilarity(
   expectedAttrs: Record<string, string>,

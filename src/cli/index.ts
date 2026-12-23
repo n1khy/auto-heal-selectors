@@ -1,4 +1,4 @@
-import { CLICommands } from './commands';
+import { CLICommands } from './commands.js';
 
 export function runCLI(argv: string[]): void {
   const args = argv.slice(2);

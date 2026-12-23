@@ -1,6 +1,6 @@
-import { levenshteinDistance, normalizedSimilarity } from '../levenshtein';
-import { tokenizeSelector } from '../tokenizer';
-import { DynamicIdHealerStrategy } from '../strategies/id_healer';
+import { levenshteinDistance, normalizedSimilarity } from '../levenshtein.js';
+import { tokenizeSelector } from '../tokenizer.js';
+import { DynamicIdHealerStrategy } from '../strategies/id_healer.js';
 
 export function runMicroBenchmark(): { opsPerSec: number; avgLatencyMs: number } {
   const iterations = 5000;

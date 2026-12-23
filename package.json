@@ -4,11 +4,20 @@
   "type": "module",
   "description": "Zero-dependency semantic DOM auto-healer for Playwright",
   "scripts": {
-    "build": "tsc --noEmit",
+    "build": "tsc",
     "test": "vitest run"
   },
   "author": "Lunar Paradox",
   "license": "Apache-2.0",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "bin",
+    "LICENSE",
+    "NOTICE",
+    "README.md"
+  ],
   "devDependencies": {
     "@types/node": "^22.0.0",
     "typescript": "^5.6.2",
@@ -20,8 +29,8 @@
   },
   "exports": {
     ".": {
-      "import": "./src/index.ts",
-      "types": "./src/index.ts"
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
     }
   }
 }

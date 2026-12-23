@@ -1,12 +1,12 @@
-import { BaseHealStrategy } from '../strategies/base';
-import { DynamicIdHealerStrategy } from '../strategies/id_healer';
-import { SemanticTextHealerStrategy } from '../strategies/text_healer';
-import { AriaRoleHealerStrategy } from '../strategies/aria_healer';
-import { HierarchyAnchorHealerStrategy } from '../strategies/hierarchy_healer';
-import { SpatialProximityHealerStrategy } from '../strategies/proximity_healer';
-import { tokenizeSelector } from '../tokenizer';
-import { ConfidenceEvaluator } from './confidence';
-import { HealCandidate, HealerOptions, SelectorTokens } from '../types';
+import { BaseHealStrategy } from '../strategies/base.js';
+import { DynamicIdHealerStrategy } from '../strategies/id_healer.js';
+import { SemanticTextHealerStrategy } from '../strategies/text_healer.js';
+import { AriaRoleHealerStrategy } from '../strategies/aria_healer.js';
+import { HierarchyAnchorHealerStrategy } from '../strategies/hierarchy_healer.js';
+import { SpatialProximityHealerStrategy } from '../strategies/proximity_healer.js';
+import { tokenizeSelector } from '../tokenizer.js';
+import { ConfidenceEvaluator } from './confidence.js';
+import { HealCandidate, HealerOptions, SelectorTokens } from '../types.js';
 
 export class HealingPipeline {
   private strategies: BaseHealStrategy[];

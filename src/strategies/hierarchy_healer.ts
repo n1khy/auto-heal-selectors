@@ -1,5 +1,5 @@
-import { BaseHealStrategy, StrategyContext } from './base';
-import { HealCandidate } from '../types';
+import { BaseHealStrategy, StrategyContext } from './base.js';
+import { HealCandidate } from '../types.js';
 
 export class HierarchyAnchorHealerStrategy extends BaseHealStrategy {
   public readonly name = 'hierarchy_anchor_ancestor';

@@ -1,4 +1,4 @@
-import { SerializedDOMNode, BoundingBox } from '../types';
+import { SerializedDOMNode, BoundingBox } from '../types.js';
 
 export class DOMTreeSnapshot {
   public root: SerializedDOMNode;

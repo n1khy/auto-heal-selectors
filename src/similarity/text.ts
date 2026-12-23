@@ -1,4 +1,4 @@
-import { normalizedSimilarity } from '../levenshtein';
+import { normalizedSimilarity } from '../levenshtein.js';
 
 export function calculateTextSimilarity(expectedText: string, actualText: string): number {
   if (!expectedText && !actualText) return 1.0;
