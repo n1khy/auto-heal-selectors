@@ -1,4 +1,4 @@
-import { DOMTreeSnapshot } from './dom_tree';
+import { DOMTreeSnapshot } from './dom_tree.js';
 
 export class SnapshotRingBuffer {
   private buffer: DOMTreeSnapshot[] = [];

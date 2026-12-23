@@ -1,5 +1,5 @@
-import { HealingPipeline } from '../engine/pipeline';
-import { HealerOptions, HealEvent } from '../types';
+import { HealingPipeline } from '../engine/pipeline.js';
+import { HealerOptions, HealEvent } from '../types.js';
 
 export class PlaywrightAdapter {
   private pipeline: HealingPipeline;

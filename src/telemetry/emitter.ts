@@ -1,4 +1,4 @@
-import { HealEvent } from '../types';
+import { HealEvent } from '../types.js';
 
 export type HealEventListener = (event: HealEvent) => void;
 

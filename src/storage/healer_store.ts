@@ -1,6 +1,6 @@
 import * as fs from 'fs';
 import * as path from 'path';
-import { HealEvent } from '../types';
+import { HealEvent } from '../types.js';
 
 export class HealerStore {
   private storeFile: string;

@@ -1,6 +1,6 @@
-import { calculatePathSimilarity } from './structural';
-import { calculateAttributeSimilarity } from './attribute';
-import { calculateTextSimilarity } from './text';
+import { calculatePathSimilarity } from './structural.js';
+import { calculateAttributeSimilarity } from './attribute.js';
+import { calculateTextSimilarity } from './text.js';
 
 export interface SimilarityWeights {
   structural: number;

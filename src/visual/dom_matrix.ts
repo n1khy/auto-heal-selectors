@@ -1,4 +1,4 @@
-import { BoundingBox } from '../types';
+import { BoundingBox } from '../types.js';
 
 export interface ViewportOffset {
   scrollX: number;

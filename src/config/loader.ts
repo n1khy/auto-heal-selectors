@@ -1,4 +1,4 @@
-import { HealerOptions } from '../types';
+import { HealerOptions } from '../types.js';
 
 export const DEFAULT_CONFIG: HealerOptions = {
   autoPatch: false,

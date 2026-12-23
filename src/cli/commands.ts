@@ -1,10 +1,9 @@
 import * as fs from 'fs';
-import * as path from 'path';
-import { HealerStore } from '../storage/healer_store';
-import { generateMarkdownReport } from '../reporters/markdown_reporter';
-import { generateHTMLReport } from '../reporters/html_reporter';
-import { generateJSONReport } from '../reporters/json_reporter';
-import { SourceCodeRewriter } from '../patcher/ast_rewriter';
+import { HealerStore } from '../storage/healer_store.js';
+import { generateMarkdownReport } from '../reporters/markdown_reporter.js';
+import { generateHTMLReport } from '../reporters/html_reporter.js';
+import { generateJSONReport } from '../reporters/json_reporter.js';
+import { SourceCodeRewriter } from '../patcher/ast_rewriter.js';
 
 export class CLICommands {
   public static report(format: 'markdown' | 'html' | 'json' = 'markdown', dir: string = '.healer'): string {

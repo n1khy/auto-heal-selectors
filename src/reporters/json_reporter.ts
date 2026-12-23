@@ -1,4 +1,4 @@
-import { HealEvent } from '../types';
+import { HealEvent } from '../types.js';
 
 export interface JSONReportSummary {
   totalHealed: number;

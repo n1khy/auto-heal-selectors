@@ -1,115 +1,89 @@
-# 🤖 auto-heal-selectors
+# auto-heal-selectors
 
-[![Lunar Paradox](https://img.shields.io/badge/Organization-Lunar_Paradox-0a0e1a?style=for-the-badge&logo=probot&logoColor=d7b886)](https://lunarparadox.com)
+Zero-dependency semantic DOM selector healer for Playwright and Puppeteer.
 
-> **Zero-dependency, semantic DOM auto-healer for Playwright and Puppeteer.**
-> Heals broken E2E locators in real-time, executes actions transparently, and writes unified diffs back to source code.
+When a locator fails, `auto-heal-selectors` tokenizes the selector, generates candidate replacements across five strategies, scores them with confidence and ambiguity checks, and records healing events with optional source patches and reports.
 
-[![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
-[![Tests](https://img.shields.io/badge/Tests-100%25_Passing-brightgreen.svg)]()
-[![Performance](https://img.shields.io/badge/Latency-%3C0.05ms-blueviolet.svg)]()
+## Install
 
----
-
-## ⚡ The Problem
-UI tests and web scrapers are notorious for flakiness. Minor layout changes, dynamic CSS hashes (e.g. CSS Modules, styled-components), or ID regenerations immediately break test suites. Engineering teams waste hundreds of hours manually diagnosing selector failures and updating code.
-
-## 🛡️ The Solution
-`auto-heal-selectors` hooks into your browser context's `locator()` calls. When a selector fails:
-1. **Pauses failure** and extracts structural, attribute, and text tokens.
-2. **Evaluates 5 healing strategies** (Dynamic ID stripper, Semantic text matcher, ARIA role accessibility tree, Hierarchy anchor ancestor, 2D Spatial proximity).
-3. **Scores candidates** via composite Levenshtein, Jaccard, and DOM tree edit distance metrics.
-4. **Applies ambiguity penalties** to prevent mis-clicks when multiple candidates exist.
-5. **Executes the pending action** on the highest-confidence healed element.
-6. **Emits telemetry & diffs** to `.healer/` or directly updates your test files.
-
----
-
-## 🚀 Quick Start
-
-### Installation
 ```bash
 npm install auto-heal-selectors
 ```
 
-### Playwright Integration
+## Build & Test
+
+```bash
+npm run build   # compiles src/ to dist/ with declarations
+npm test        # runs Vitest suite (17 files, 49 tests)
+```
+
+## Usage
+
+### Playwright
+
 ```typescript
-import { test, expect } from '@playwright/test';
 import { withHealer } from 'auto-heal-selectors';
 
-test('resilient checkout flow', async ({ browser }) => {
-  // Wrap context with auto-healer
-  const context = await withHealer(await browser.newContext(), {
-    autoPatch: true, // Automatically writes healed selectors back to .spec.ts files
-    confidenceThreshold: 0.75
-  });
+const context = await withHealer(await browser.newContext(), {
+  autoPatch: true,
+  confidenceThreshold: 0.75,
+});
 
-  const page = await context.newPage();
-  await page.goto('https://shop.example.com');
+const page = await context.newPage();
+await page.goto('https://shop.example.com');
+await page.locator('#checkout-btn_99a812').click();
+```
 
-  // Even if #checkout-btn_99a812 changes to [data-testid="checkout-btn"], this succeeds!
-  await page.locator('#checkout-btn_99a812').click();
+You can also wrap a single page or locator with `setupPageProxy(page, options)`, `setupLocatorProxy(page, locator, selector, options)`, or `new PlaywrightAdapter(options)`. For Puppeteer, use `new PuppeteerAdapter(options)`.
+
+### Healing Pipeline
+
+```typescript
+import { HealingPipeline, tokenizeSelector, extractSemanticTokens } from 'auto-heal-selectors';
+
+const tokens = tokenizeSelector('button#submit_a9f812.primary[aria-label="Submit"]');
+const semantic = extractSemanticTokens('button#submit_a9f812');
+
+const pipeline = new HealingPipeline({ confidenceThreshold: 0.75 });
+const winner = await pipeline.evaluate('button#submit_a9f812', async (selector) => {
+  const count = await page.locator(selector).count();
+  return { count };
 });
 ```
 
----
+Built-in strategies (exported from `src/index.ts`):
+- `DynamicIdHealerStrategy`
+- `SemanticTextHealerStrategy`
+- `AriaRoleHealerStrategy`
+- `HierarchyAnchorHealerStrategy`
+- `SpatialProximityHealerStrategy`
 
-## 📊 Architecture & Strategy Hierarchy
+Extend `BaseHealStrategy` to add custom strategies. Candidate scoring is handled by `ConfidenceEvaluator` along with similarity helpers (`levenshteinDistance`, `normalizedSimilarity`, `calculatePathSimilarity`, `calculateAttributeSimilarity`, `fuzzyAttributeMatch`, `calculateTextSimilarity`, `calculateCompositeSimilarity`, `DEFAULT_WEIGHTS`).
 
-```
-Broken Selector: #submit_btn_a9f812
-       │
-       ▼
- [ Tokenizer ] ──> Tag: button, ID: submit_btn_a9f812, Classes: []
-       │
-       ├─► Strategy 1: DynamicIdHealer ─────► [id*="submit_btn"] (Conf: 0.85)
-       ├─► Strategy 2: SemanticTextHealer ──► button:has-text("Submit") (Conf: 0.88)
-       ├─► Strategy 3: AriaRoleHealer ──────► role=button[name="Submit"] (Conf: 0.90)
-       ├─► Strategy 4: HierarchyAnchor ─────► form.checkout >> button (Conf: 0.70)
-       └─► Strategy 5: SpatialProximity ────► text="Cart Total" >> xpath=..//button (Conf: 0.65)
-       │
-       ▼
- [ Confidence & Ambiguity Evaluator ]
-       │  (Count = 1 -> Uniqueness Bonus +0.05)
-       ▼
- Winner: role=button[name="Submit"] (Score: 0.95)
-       │
-       ├─► Execute pending action transparently
-       ├─► Record event to .healer/history.json
-       └─► Generate Git Unified Diff for Source Code
-```
+### Storage, Reports & Patching
 
----
+- **Storage & config**: `HealerStore`, `ConfigLoader`, `DEFAULT_CONFIG`
+- **Telemetry**: `TelemetryEmitter`, `TelemetryEventFactory`
+- **Reporters**: `generateJSONReport`, `generateMarkdownReport`, `generateHTMLReport`
+- **Patching**: `TestFileScanner`, `SourceCodeRewriter`, `generateUnifiedDiff`
+- **DOM & geometry helpers**: `DOMTreeSnapshot`, `SnapshotRingBuffer`, `BoundingBoxMath`, `DOMMatrixResolver`
+- **Micro-benchmark**: `runMicroBenchmark`
 
-## 🛠️ CLI Usage
+## CLI
 
 ```bash
-# Generate Markdown report for GitHub Step Summary
+# Generate a report from .healer/
 npx auto-heal report --format markdown
+npx auto-heal report --format json
+npx auto-heal report --format html
 
-# Generate Interactive HTML dashboard
-npx auto-heal report --format html > .healer/report.html
-
-# Apply healed selectors to test source files
+# Rewrite a selector in a test file
 npx auto-heal patch tests/checkout.spec.ts '#submit_btn_a9f812' 'role=button[name="Submit"]'
 
-# Clean local healer artifacts
+# Remove .healer/ artifacts
 npx auto-heal clean
 ```
 
----
+## License
 
-## 🧪 Testing & Verification
-```bash
-npm test
-```
-All 15 test suites and 40+ unit/integration tests pass with sub-millisecond execution times.
-
----
-
-## 📄 License
-Licensed under the [Apache License, Version 2.0](LICENSE).
-
----
-
-*A component of the [Lunar Paradox](https://lunarparadox.com) applied systems & graphics laboratory. Engineered by n1khy.*
+Licensed under the [Apache License, Version 2.0](LICENSE). See [NOTICE](NOTICE) for attribution.

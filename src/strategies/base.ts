@@ -1,4 +1,4 @@
-import { HealCandidate, SelectorTokens, SerializedDOMNode } from '../types';
+import { HealCandidate, SelectorTokens, SerializedDOMNode } from '../types.js';
 
 export interface StrategyContext {
   tokens: SelectorTokens;

@@ -1,5 +1,5 @@
-import { BaseHealStrategy, StrategyContext } from './base';
-import { HealCandidate } from '../types';
+import { BaseHealStrategy, StrategyContext } from './base.js';
+import { HealCandidate } from '../types.js';
 
 export class DynamicIdHealerStrategy extends BaseHealStrategy {
   public readonly name = 'dynamic_id_attribute';
